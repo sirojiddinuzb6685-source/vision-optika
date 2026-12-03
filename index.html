@@ -61,7 +61,10 @@ nav.menu a:hover{color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:110px}
 .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--sky)}
 .chip svg{width:16px;height:16px}
-.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.05;font-weight:800;letter-spacing:-1px;white-space:pre-line;margin:24px 0}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.08;font-weight:800;letter-spacing:-1px;margin:24px 0;min-height:2.16em}
+.caret{display:inline-block;width:.08em;height:.9em;margin-left:.08em;background:var(--blue);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typing .caret{animation:none}
 .hero p{font-size:19px;color:var(--soft);max-width:560px}
 .hero p b{color:#fff}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
@@ -203,7 +206,7 @@ section{scroll-margin-top:84px}
 <div class="wrap">
 <div>
 <span class="chip"><svg class="i"><use href="#pin"/></svg><span data-t="badge"></span></span>
-<h1 data-t="h1"></h1>
+<h1 id="slogan"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
 <p><span data-t="heroP"></span> <b data-t="heroB"></b></p>
 <div class="ctas">
 <a class="btn b-blue" href="#doctor" data-t="cta1"></a>
@@ -299,7 +302,7 @@ section{scroll-margin-top:84px}
 {
 const T={
 ru:{navAbout:"О нас",navDoctor:"Окулист",navAssort:"Ассортимент",navMap:"Как добраться",navContacts:"Контакты",
-badge:"Оптика в Фергане",h1:"Чёткое зрение\nпо честной цене",
+badge:"Оптика в Фергане",slogans:["Видеть мир ярче","Чёткое зрение — каждому","Ваши глаза — наша забота","Очки, которые вам идут","Окулист бесплатно при покупке очков"],
 heroP:"Vision Optika — одна из самых доступных и качественных оптик Ферганы. Огромный выбор очков и оправ, а при покупке очков —",heroB:"бесплатная проверка зрения у опытного окулиста.",
 cta1:"Проверить зрение",cta2:"Смотреть ассортимент",floatB:"Окулист — бесплатно",floatS:"при покупке очков",
 aboutL:"Что такое Vision",aboutH:"Оптика, куда приходят за зрением, а не за ценником",
@@ -318,7 +321,7 @@ mapL:"Как нас найти",mapH:"Vision Optika на карте",address:"Ф
 footP:"Доступная и качественная оптика в Фергане. Свой окулист.",cPhone:"Телефон",cAddr:"Адрес",cHours:"Часы работы",hours:"Уточняйте по телефону",
 copy:"© 2026 Vision Optika, Фергана",menu:"Меню",title:"Vision Optika — Фергана"},
 uz:{navAbout:"Biz haqimizda",navDoctor:"Okulist",navAssort:"Assortiment",navMap:"Qanday borish",navContacts:"Kontaktlar",
-badge:"Farg‘onadagi optika",h1:"Aniq ko‘rish —\nhalol narxda",
+badge:"Farg‘onadagi optika",slogans:["Dunyoni yorqinroq ko‘ring","Aniq ko‘rish — hamma uchun","Ko‘zingiz — bizning g‘amxo‘rligimiz","Sizga yarashadigan ko‘zoynaklar","Ko‘zoynak olsangiz — okulist bepul"],
 heroP:"Vision Optika — Farg‘onadagi eng arzon va sifatli optikalardan biri. Ko‘zoynak va gardishlarning katta tanlovi, ko‘zoynak xarid qilsangiz esa —",heroB:"tajribali okulist ko‘rigi bepul.",
 cta1:"Ko‘zni tekshirish",cta2:"Assortimentni ko‘rish",floatB:"Okulist — bepul",floatS:"ko‘zoynak xarid qilganda",
 aboutL:"Vision nima",aboutH:"Bu yerga narx uchun emas, aniq ko‘rish uchun kelishadi",
@@ -352,6 +355,28 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
   document.getElementById("burger").setAttribute("aria-label",t.menu);
   try{localStorage.setItem("vision-lang",l)}catch(e){}
+  startTyping(t.slogans);
+}
+const typed=document.getElementById("typed"),slogan=document.getElementById("slogan");
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tmr=null,run=0;
+function startTyping(list){
+  clearTimeout(tmr);const my=++run;
+  slogan.setAttribute("aria-label",list[0]);
+  if(still){typed.textContent=list[0];return}
+  let i=0,n=0,del=false;
+  const step=()=>{
+    if(my!==run)return;
+    const w=list[i];
+    n+=del?-1:1;
+    typed.textContent=w.slice(0,n);
+    slogan.classList.toggle("typing",n>0&&n<w.length);
+    let d=del?35:75+Math.random()*60;
+    if(!del&&n===w.length){del=true;d=2200}
+    else if(del&&n===0){del=false;i=(i+1)%list.length;d=400}
+    tmr=setTimeout(step,d);
+  };
+  typed.textContent="";step();
 }
 let start="ru";
 try{start=localStorage.getItem("vision-lang")||"ru"}catch(e){}
