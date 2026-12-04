@@ -18,7 +18,7 @@
    PICTURE: a printed eye chart that spells VISION; a prescription-form price list; frame-shape drawings
    COLOUR and TYPE: white paper, logo navy ink, one logo blue; Unbounded display + Onest text
    LAYOUT: chart hero, visit strip, navy doctor band, ruled catalogue, map, footer; square corners */
-:root{color-scheme:light;--ink:#0A1430;--ink2:#2B3550;--mut:#5A6380;--line:#DCE0EA;--blue:#1F6BFF;--blue2:#0F55DB;--paper:#FFFFFF;--wash:#F3F5F9;--navy:#0A1430}
+:root{color-scheme:light;--ink:#0A1430;--ink2:#2B3550;--mut:#5A6380;--line:#DCE0EA;--blue:#1F6BFF;--blue2:#0F55DB;--paper:#FAFBFC;--wash:#EEF2F7;--wall:#E6ECF3;--navy:#0A1430}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -41,7 +41,7 @@ h1,h2{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.02em;tex
 svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* header */
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:rgba(250,251,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand img{width:40px;height:40px;border-radius:50%}
@@ -61,23 +61,23 @@ nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
 }
 
 /* hero */
-.hero{border-bottom:1px solid var(--line)}
+.hero{background:var(--wall);background-image:radial-gradient(ellipse 60% 70% at 75% 50%,rgba(255,255,255,.7),transparent 70%);border-bottom:1px solid #D6DEE8}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;min-height:calc(100svh - 68px);padding-top:48px;padding-bottom:56px}
 .where{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--mut)}
-.where i{width:8px;height:8px;border-radius:50%;background:#1FBF6B;box-shadow:0 0 0 4px #DDF6E8}
+.where i{width:8px;height:8px;border-radius:50%;background:#1FBF6B;box-shadow:0 0 0 4px rgba(31,191,107,.18)}
 .hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.04;margin:22px 0 18px}
 .typeline{font:500 clamp(20px,2.1vw,28px)/1.3 Unbounded,sans-serif;color:var(--blue);min-height:2.6em}
 .caret{display:inline-block;width:3px;height:.95em;margin-left:3px;background:var(--blue);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
 .typing .caret{animation:none}
 @keyframes blink{50%{opacity:0}}
-.fact{margin-top:18px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px}
+.fact{margin-top:18px;padding:16px 0;border-top:1px solid #CFD7E3;border-bottom:1px solid #CFD7E3;display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px}
 .fact b{font-weight:700}
 .hb{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hin{animation:hin .7s ease-out both}
 @keyframes hin{from{opacity:0;transform:translateY(12px)}}
 
 /* eye chart */
-.chart{position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(10,20,48,.35);padding:42px 28px 26px;animation:hin .9s .15s ease-out both}
+.chart{position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 2px 0 #D3DAE5,0 40px 70px -34px rgba(10,20,48,.45);padding:42px 28px 26px;animation:hin .9s .15s ease-out both}
 .chart::before{content:"";position:absolute;top:14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--wash);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:5px 0}
 .row .d,.row .v{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -93,7 +93,8 @@ nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px;min-height:0;padding-top:36px}.chart{max-width:460px;width:100%;margin:0 auto}}
 
 /* visit strip */
-.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.visitbg{background:#fff;border-bottom:1px solid var(--line)}
+.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .visit>div,.visit>a{padding:26px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .visit>:last-child{border-right:0}
 .visit small{font-size:13px;color:var(--mut);font-weight:500}
@@ -125,7 +126,7 @@ section{scroll-margin-top:68px}
 .steps{list-style:none;margin:36px 0 0;padding:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:16px 0;border-top:1px solid #24305A;font-weight:500}
 .steps li::before{content:counter(s,decimal-leading-zero);font:500 14px Unbounded,sans-serif;color:#8DB4FF;padding-top:3px}
-.rx{background:#fff;color:var(--ink);padding:34px 32px;align-self:start}
+.rx{background:var(--paper);color:var(--ink);padding:34px 32px;align-self:start}
 .rx h3{font:700 13px Onest,sans-serif;letter-spacing:.04em;color:var(--mut);display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
 .rx .ln{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px dashed var(--line)}
 .rx .ln span{font-size:16px;color:var(--ink2);max-width:22ch}
@@ -137,23 +138,25 @@ section{scroll-margin-top:68px}
 @media(max-width:900px){.doc .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.rx{padding:26px 22px}}
 
 /* catalogue */
+.catbg{background:var(--wash);border-top:1px solid var(--line)}
 .frames{display:flex;flex-wrap:wrap;gap:28px 44px;margin:44px 0 8px;color:var(--ink)}
 .frames figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .frames svg{width:108px;height:44px}
 .cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin-top:40px;border-top:1.5px solid var(--ink)}
-.cat div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:20px 0;border-bottom:1px solid var(--line)}
+.cat div{display:grid;transition:background .2s;grid-template-columns:44px minmax(0,1fr);gap:4px 0;padding:20px 0;border-bottom:1px solid var(--line)}
 .cat em{font:normal 500 13px Unbounded,sans-serif;color:var(--blue);padding-top:4px;grid-row:span 2}
 .cat b{font-size:18px;font-weight:600}
 .cat span{font-size:15px;color:var(--mut)}
 @media(max-width:760px){.cat{grid-template-columns:minmax(0,1fr)}}
 
 /* cta statement */
-.say{background:var(--wash);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.say{background:var(--blue);color:#fff}
+.b3{background:#fff;border-color:#fff;color:var(--ink)}.b3:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .say .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px}
 .say h2{font-size:clamp(30px,4.4vw,58px);line-height:1.06;max-width:16ch}
 
 /* map */
-.map{position:relative;height:500px;margin-top:40px;overflow:hidden;border:1px solid var(--line);background-color:#EEF1F6;background-image:linear-gradient(#E2E7EF 1px,transparent 1px),linear-gradient(90deg,#E2E7EF 1px,transparent 1px);background-size:48px 48px}
+.map{position:relative;height:500px;margin-top:40px;overflow:hidden;border:1px solid var(--line);background-color:#E9EEF4;background-image:linear-gradient(#E2E7EF 1px,transparent 1px),linear-gradient(90deg,#E2E7EF 1px,transparent 1px);background-size:48px 48px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%}
 .pinwrap{position:absolute;left:58%;top:46%;width:0;height:0}
 .pulse{position:absolute;left:0;top:0;width:200px;height:200px;border-radius:50%;border:2px solid var(--blue);animation:pulse 2.8s ease-out infinite}
@@ -163,7 +166,7 @@ section{scroll-margin-top:68px}
 .pin span:first-child{width:64px;height:64px;border-radius:50%;background:#fff;padding:3px;border:3px solid var(--blue);box-shadow:0 10px 24px rgba(10,20,48,.3)}
 .pin img{width:100%;height:100%;border-radius:50%;display:block}
 .pin span:last-child{border:9px solid transparent;border-top:12px solid var(--blue);border-bottom:0;margin-top:-2px}
-.mapcard{position:absolute;left:24px;top:24px;width:min(380px,calc(100% - 48px));background:#fff;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px}
+.mapcard{position:absolute;left:24px;top:24px;width:min(380px,calc(100% - 48px));background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(10,20,48,.35);padding:24px;display:flex;flex-direction:column;gap:14px}
 .mapcard b{font:700 18px Unbounded,sans-serif}
 .mapcard .c{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .mapcard .btn{min-height:48px;font-size:15px;padding:0 18px}
@@ -233,12 +236,12 @@ footer{background:var(--navy);color:#C3CCE2;padding:64px 0 120px}
 </div>
 </section>
 
-<div class="wrap visit">
+<div class="visitbg"><div class="wrap visit">
 <a href="tel:+998902772662"><small data-t="vPhone"></small><b>+998 90 277-26-62</b></a>
 <a href="#map"><small data-t="vAddr"></small><b data-t="city"></b></a>
 <div><small data-t="vHours"></small><b data-t="hours"></b></div>
 <div><small data-t="vDoc"></small><b data-t="vDocV"></b></div>
-</div>
+</div></div>
 
 <section class="sec" id="about">
 <div class="wrap">
@@ -268,7 +271,7 @@ footer{background:var(--navy);color:#C3CCE2;padding:64px 0 120px}
 </div>
 </section>
 
-<section class="sec" id="assortment">
+<section class="sec catbg" id="assortment">
 <div class="wrap">
 <div class="label" data-t="cL"></div>
 <h2 class="h2" style="margin:14px 0 16px;max-width:20ch" data-t="cH"></h2>
@@ -286,7 +289,7 @@ footer{background:var(--navy);color:#C3CCE2;padding:64px 0 120px}
 <section class="say sec">
 <div class="wrap">
 <h2 data-t="sayH"></h2>
-<a class="btn b1" href="tel:+998902772662"><svg class="i"><use href="#phone"/></svg>+998 90 277-26-62</a>
+<a class="btn b3" href="tel:+998902772662"><svg class="i"><use href="#phone"/></svg>+998 90 277-26-62</a>
 </div>
 </section>
 
