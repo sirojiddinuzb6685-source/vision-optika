@@ -79,7 +79,7 @@ nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
 /* eye chart */
 .chart{position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(10,20,48,.35);padding:42px 28px 26px;animation:hin .9s .15s ease-out both}
 .chart::before{content:"";position:absolute;top:14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--wash);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;padding:5px 0}
 .row .d,.row .v{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
 .row .v{text-align:right}
 .chart{--k:1}
@@ -98,6 +98,8 @@ nav.menu{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
 .visit>:last-child{border-right:0}
 .visit small{font-size:13px;color:var(--mut);font-weight:500}
 .visit b{font-size:18px;font-weight:600}
+.visit a:first-child b{white-space:nowrap}
+@media(max-width:420px){.visit>div,.visit>a{padding:20px 14px}.visit b{font-size:16px}}
 .visit a:hover b{color:var(--blue)}
 @media(max-width:860px){.visit{grid-template-columns:repeat(2,minmax(0,1fr))}.visit>:nth-child(2){border-right:0}.visit>:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
